@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Two Halves. One Heartbeat.</title>
+  <meta name="description" content="Can you survive the spike? Control two halves of a spring-loaded heart, dodge relentless EKG waveforms, and hold your nerve as the BPM climbs. Don’t flatline." />
+  <style>
+    :root {
+      --bg-deep: #07080c;
+      --bg-card: #0e1118;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #d92a63;
+      --accent-glow: rgba(217, 42, 99, 0.35);
+      --cyan: #22d3ee;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(217, 42, 99, 0.18), transparent 52%),
+        radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    /* Header & EKG Banner */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(217, 42, 99, 0.12);
+      border: 1px solid rgba(217, 42, 99, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
+    }
+
+    .tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: #e5e7eb;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .sub-tagline {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Animated EKG Divider */
+    .ekg-wrap {
+      margin: 1.75rem auto 0;
+      max-width: 440px;
+      height: 54px;
+      overflow: hidden;
+    }
+
+    .ekg-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: pulseDraw 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDraw {
+      0% {
+        stroke-dashoffset: 600;
+        opacity: 0.3;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -600;
+        opacity: 0.3;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .card p {
+      color: #d1d5db;
+      margin-bottom: 1.1rem;
+      font-size: 1rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .feature-item .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .feature-item strong {
+      color: #ffffff;
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item span {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.5;
+    }
+
+    /* How to Play Strip */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .step-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(217, 42, 99, 0.16);
+      border: 1px solid rgba(217, 42, 99, 0.4);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-box strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* CTA Card */
+    .cta-card {
+      text-align: center;
+      border-color: rgba(217, 42, 99, 0.32);
+      background: linear-gradient(180deg, rgba(217, 42, 99, 0.1) 0%, var(--bg-card) 100%);
+    }
+
+    .cta-card h2 {
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.35rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.3rem;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 620px) {
+      .feature-grid,
+      .steps-row {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Available for iOS</span>
+      <h1>PULSE</h1>
+      <p class="tagline">Two halves. One heartbeat. Don’t flatline.</p>
+      <p class="sub-tagline">
+        Can you survive the spike? Split and snap a spring-loaded heart through relentless EKG waveforms as the BPM climbs.
+      </p>
+
+      <div class="ekg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 440 54" width="100%" height="100%">
+          <path
+            class="ekg-line"
+            d="M0,27 L135,27 L152,27 L164,14 L176,40 L190,4 L206,50 L220,18 L232,27 L440,27"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2><span class="dot"></span> Survive the Monitor</h2>
+      <p>
+        <strong>Pulse</strong> is a high-stakes, minimalist arcade test of reflex, rhythm, and nerve. You control two halves of a living heart suspended on elastic tension—pull them apart to weave around incoming spikes, or snap them back together to thread razor-thin gaps.
+      </p>
+      <p>
+        Every beat pushes the tempo higher. As your score climbs, the BPM accelerates, the audio-visual pulse intensifies, and one mistimed release sends you straight into flatline.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="kicker">Physics</span>
+          <strong>Spring-Loaded Tension</strong>
+          <span>Feel the elastic pull between both halves of your heart as you stretch around hazards and snap back into rhythm.</span>
+        </div>
+        <div class="feature-item">
+          <span class="kicker">Intensity</span>
+          <strong>Escalating BPM</strong>
+          <span>Dynamic audio and visual pulse feedback rise with your heart rate, turning every run into a race against time.</span>
+        </div>
+        <div class="feature-item">
+          <span class="kicker">Controls</span>
+          <strong>One-Touch Precision</strong>
+          <span>Instant to pick up and relentless to master—designed for quick sessions and chasing just one more run.</span>
+        </div>
+        <div class="feature-item">
+          <span class="kicker">Design</span>
+          <strong>High-Contrast Neon</strong>
+          <span>Clean cardiac monitor visuals and responsive haptic feedback keep your eyes locked on survival.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span> How It Plays</h2>
+      <div class="steps-row">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <strong>Hold to Split</strong>
+          <p>Press and hold to stretch both halves of the heart wide around center spikes.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <strong>Release to Snap</strong>
+          <p>Let go to snap the halves back together and slip through narrow side walls.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <strong>Beat the BPM</strong>
+          <p>Keep your rhythm alive as the speed climbs and push for a new personal record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card cta-card">
+      <h2>How Long Can You Keep the Rhythm Alive?</h2>
+      <p>
+        Download <strong>Pulse</strong> on the App Store and see how high you can push the BPM before the line goes flat.
+      </p>
+      <div class="cta-actions">
+        <!-- Replace # with your live App Store URL once approved -->
+        <a class="btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener">
+          Download on the App Store
+        </a>
+        <a class="btn-secondary" href="mailto:appsupport@piselli.us?subject=Pulse%20Feedback">
+          Contact & Support
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Pulse. All rights reserved.</span>
+      <span>Support: <a href="mailto:appsupport@piselli.us">appsupport@piselli.us</a></span>
+    </footer>
+  </main>
+</body>
+</html>
