@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for the Pulse iOS mobile game." />
+  <style>
+    :root {
+      --bg-deep: #07080c;
+      --bg-card: #0e1118;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #d92a63;
+      --accent-glow: rgba(217, 42, 99, 0.35);
+      --cyan: #22d3ee;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(217, 42, 99, 0.16), transparent 52%),
+        radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.07), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+    }
+
+    /* Header & EKG Banner */
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(217, 42, 99, 0.12);
+      border: 1px solid rgba(217, 42, 99, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .updated-date {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Animated EKG Divider */
+    .ekg-wrap {
+      margin: 1.75rem auto 0;
+      max-width: 420px;
+      height: 54px;
+      overflow: hidden;
+    }
+
+    .ekg-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: pulseDraw 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDraw {
+      0% {
+        stroke-dashoffset: 600;
+        opacity: 0.3;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -600;
+        opacity: 0.3;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      color: #d1d5db;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .card a:hover {
+      color: var(--accent);
+    }
+
+    .data-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .data-list li {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.94rem;
+      color: #d1d5db;
+    }
+
+    .data-list strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-left: 0.45rem;
+      vertical-align: middle;
+      color: var(--accent);
+      background: rgba(217, 42, 99, 0.14);
+      border: 1px solid rgba(217, 42, 99, 0.3);
+    }
+
+    /* Contact Card */
+    .contact-card {
+      text-align: center;
+      border-color: rgba(217, 4
