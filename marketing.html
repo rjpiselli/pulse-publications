@@ -68,7 +68,19 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-heart-wrap {
+      margin: 0.25rem auto 1.25rem;
+      max-width: 340px;
+    }
+
+    .hero-heart-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
     }
 
     .tagline {
@@ -221,206 +233,4 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(217, 42, 99, 0.16);
-      border: 1px solid rgba(217, 42, 99, 0.4);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.85rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .step-box strong {
-      display: block;
-      color: #ffffff;
-      font-size: 0.95rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .step-box p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    /* CTA Card */
-    .cta-card {
-      text-align: center;
-      border-color: rgba(217, 42, 99, 0.32);
-      background: linear-gradient(180deg, rgba(217, 42, 99, 0.1) 0%, var(--bg-card) 100%);
-    }
-
-    .cta-card h2 {
-      justify-content: center;
-      font-size: 1.45rem;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-      margin-top: 1.35rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      padding: 0.85rem 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px var(--accent-glow);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-
-    footer a {
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    footer a:hover {
-      color: #ffffff;
-    }
-
-    @media (max-width: 620px) {
-      .feature-grid,
-      .steps-row {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 1.5rem;
-      }
-
-      .btn-primary {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <header>
-      <span class="badge">Available for iOS</span>
-      <h1>PULSE</h1>
-      <p class="tagline">Two halves. One heartbeat. Don’t flatline.</p>
-      <p class="sub-tagline">
-        Can you survive the spike? Split and snap a spring-loaded heart through relentless EKG waveforms as the BPM climbs.
-      </p>
-
-      <div class="ekg-wrap" aria-hidden="true">
-        <svg viewBox="0 0 440 54" width="100%" height="100%">
-          <path
-            class="ekg-line"
-            d="M0,27 L135,27 L152,27 L164,14 L176,40 L190,4 L206,50 L220,18 L232,27 L440,27"
-          />
-        </svg>
-      </div>
-    </header>
-
-    <section class="card">
-      <h2><span class="dot"></span> Survive the Monitor</h2>
-      <p>
-        <strong>Pulse</strong> is a high-stakes, minimalist arcade test of reflex, rhythm, and nerve. You control two halves of a living heart suspended on elastic tension—pull them apart to weave around incoming spikes, or snap them back together to thread razor-thin gaps.
-      </p>
-      <p>
-        Every beat pushes the tempo higher. As your score climbs, the BPM accelerates, the audio-visual pulse intensifies, and one mistimed release sends you straight into flatline.
-      </p>
-
-      <div class="feature-grid">
-        <div class="feature-item">
-          <span class="kicker">Physics</span>
-          <strong>Spring-Loaded Tension</strong>
-          <span>Feel the elastic pull between both halves of your heart as you stretch around hazards and snap back into rhythm.</span>
-        </div>
-        <div class="feature-item">
-          <span class="kicker">Intensity</span>
-          <strong>Escalating BPM</strong>
-          <span>Dynamic audio and visual pulse feedback rise with your heart rate, turning every run into a race against time.</span>
-        </div>
-        <div class="feature-item">
-          <span class="kicker">Controls</span>
-          <strong>One-Touch Precision</strong>
-          <span>Instant to pick up and relentless to master—designed for quick sessions and chasing just one more run.</span>
-        </div>
-        <div class="feature-item">
-          <span class="kicker">Design</span>
-          <strong>High-Contrast Neon</strong>
-          <span>Clean cardiac monitor visuals and responsive haptic feedback keep your eyes locked on survival.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2><span class="dot"></span> How It Plays</h2>
-      <div class="steps-row">
-        <div class="step-box">
-          <span class="step-num">1</span>
-          <strong>Hold to Split</strong>
-          <p>Press and hold to stretch both halves of the heart wide around center spikes.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">2</span>
-          <strong>Release to Snap</strong>
-          <p>Let go to snap the halves back together and slip through narrow side walls.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">3</span>
-          <strong>Beat the BPM</strong>
-          <p>Keep your rhythm alive as the speed climbs and push for a new personal record.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card cta-card">
-      <h2>How Long Can You Keep the Rhythm Alive?</h2>
-      <p>
-        Download <strong>Pulse</strong> on the App Store and see how high you can push the BPM before the line goes flat.
-      </p>
-      <div class="cta-actions">
-        <!-- Replace # with your live App Store URL once approved -->
-        <a class="btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener">
-          Download on the App Store
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-links">
-        <a href="https://rjpiselli.github.io/pulse-publications/privacy.html">View Privacy Policy</a>
-        <a href="https://rjpiselli.github.io/pulse-publications/support.html">View Support</a>
-      </div>
-      <span>© 2026 Pulse. All rights reserved.</span>
-    </footer>
-  </main>
-</body>
-</html>
+      background: rgba(217
