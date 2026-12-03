@@ -270,6 +270,35 @@
       line-height: 1.45;
     }
 
+    .guide-action {
+      margin-top: 1.35rem;
+      text-align: center;
+    }
+
+    .btn-guide {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(217, 42, 99, 0.14);
+      border: 1px solid rgba(217, 42, 99, 0.45);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.45rem;
+      border-radius: 12px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-guide:hover {
+      transform: translateY(-1px);
+      background: rgba(217, 42, 99, 0.24);
+      border-color: var(--accent);
+    }
+
     /* CTA Card */
     .cta-card {
       text-align: center;
@@ -375,7 +404,8 @@
         padding: 1.5rem;
       }
 
-      .btn-primary {
+      .btn-primary,
+      .btn-guide {
         width: 100%;
         justify-content: center;
       }
@@ -463,6 +493,11 @@
           <strong>Beat the BPM</strong>
           <p>Keep your rhythm alive as the speed climbs and push for a new personal record.</p>
         </div>
+      </div>
+      <div class="guide-action">
+        <a class="btn-guide" href="https://rjpiselli.github.io/pulse-publications/how-to.html">
+          PLAYERS GUIDE
+        </a>
       </div>
     </section>
 
