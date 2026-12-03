@@ -153,6 +153,7 @@
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .card p {
@@ -185,6 +186,68 @@
       color: #ffffff;
       display: block;
       margin-bottom: 0.15rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(217, 42, 99, 0.35);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 0.95rem 1.1rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 1.1rem 1rem 1.1rem;
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .faq-answer strong {
+      color: #ffffff;
+      font-weight: 600;
     }
 
     /* Support Box */
@@ -309,6 +372,32 @@
           Easy to grasp in seconds and relentless to master—built for quick sessions and chasing one more run.
         </li>
       </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span> Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why didn't my high score go up after my run?</summary>
+          <div class="faq-answer">
+            If you Revived, the rest of the run does not count towards your high score. High score is a single run from 0.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I dim the screen so it's not so bright?</summary>
+          <div class="faq-answer">
+            From the home screen, click on the settings icon and turn on <strong>Dark Mode</strong>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are there alternative ways to play?</summary>
+          <div class="faq-answer">
+            From the home screen, click on the settings icon and turn on <strong>Invert Controls</strong>.
+          </div>
+        </details>
+      </div>
     </section>
 
     <section class="card support-card">
