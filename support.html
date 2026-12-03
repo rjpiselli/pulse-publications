@@ -250,6 +250,37 @@
       font-weight: 600;
     }
 
+    .commendation-tiers {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .commendation-tiers li {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tier-lvl {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      min-width: 3.1rem;
+    }
+
+    .tier-title {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
     /* Support Box */
     .support-card {
       text-align: center;
@@ -434,6 +465,22 @@
           <summary>What are the Commendations?</summary>
           <div class="faq-answer">
             Commendations are awarded at every 25 levels, getting more prestigious the higher you get. These are just for fun :)
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What commendations are there?</summary>
+          <div class="faq-answer">
+            <ul class="commendation-tiers">
+              <li><span class="tier-lvl">25</span> <span class="tier-title">Honorary CPR Certified</span></li>
+              <li><span class="tier-lvl">50</span> <span class="tier-title">Arcade EMT</span></li>
+              <li><span class="tier-lvl">75</span> <span class="tier-title">Rhythm Resident</span></li>
+              <li><span class="tier-lvl">100</span> <span class="tier-title">Telemetry Tech</span></li>
+              <li><span class="tier-lvl">125</span> <span class="tier-title">Cardio Fellow</span></li>
+              <li><span class="tier-lvl">150</span> <span class="tier-title">Chief of Reflexes</span></li>
+              <li><span class="tier-lvl">175</span> <span class="tier-title">Attending Pulse Surgeon</span></li>
+              <li><span class="tier-lvl">200+</span> <span class="tier-title">Pulse Master General</span></li>
+            </ul>
           </div>
         </details>
       </div>
